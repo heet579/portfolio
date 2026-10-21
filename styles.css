@@ -48,6 +48,7 @@ button, select { font: inherit; }
 .header-cta { padding: 13px 18px; border: 1px solid var(--ink); transition: .2s; }
 .header-cta:hover { background: var(--ink); color: var(--lime); }
 .menu-button { display: none; }
+.site-header nav .nav-resume { display: none; }
 
 .hero { display: grid; grid-template-columns: 1fr 1fr; padding-top: 92px; }
 .hero-copy { padding-right: 7vw; }
@@ -241,6 +242,7 @@ h1 em, h2 em { font-weight: 400; color: #68716f; }
   .section-shell, .site-header { width: calc(100% - 28px); }
   .site-header { height: 76px; }
   .header-cta { display: none; }
+  .site-header nav .nav-resume { display: inline; font-weight: 700; }
   .site-header nav { top: 76px; }
   .hero { padding-top: 65px; }
   h1 { font-size: 54px; }
