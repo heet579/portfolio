@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Enterprise Contract Intelligence GraphRAG case study by Heet Patel." />
+    <title>Contract Intelligence GraphRAG — Heet Patel</title>
+    <link rel="icon" type="image/png" href="./assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./contract-graphrag.css" />
+  </head>
+  <body>
+    <header class="demo-header">
+      <a class="brand" href="./index.html"><span>HP</span><b>HEET PATEL<small>DATA ANALYST</small></b></a>
+      <a class="back" href="./index.html#work">← Back to portfolio</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">01 / AI + DATA CASE STUDY</p>
+          <h1>Enterprise Contract<br /><em>Intelligence GraphRAG</em></h1>
+          <p class="lede">A traceable retrieval system for commercial contracts—designed to show exactly which clause supports every answer.</p>
+          <div class="hero-tags"><span>509 CLEAN CONTRACTS</span><span>41 CLAUSE TYPES</span><span>100% VERIFIED SPANS</span></div>
+        </div>
+        <div class="graph-stage" aria-label="GraphRAG architecture illustration">
+          <div class="node node-query">QUESTION</div>
+          <div class="node node-vector">PGVECTOR</div>
+          <div class="node node-graph">NEO4J</div>
+          <div class="node node-answer">CITED<br />ANSWER</div>
+          <i class="edge e1"></i><i class="edge e2"></i><i class="edge e3"></i><i class="edge e4"></i>
+        </div>
+      </section>
+
+      <section class="demo-shell" id="demo">
+        <div class="section-intro">
+          <div><p class="eyebrow">INTERACTIVE EVIDENCE DEMO</p><h2>Ask. Retrieve. Verify.</h2></div>
+          <p>Type your own contract question. This instant browser demo searches a verified CUAD evidence index; the production application adds embeddings, graph traversal and grounded model generation.</p>
+        </div>
+        <div class="query-panel">
+          <label for="query">Ask a contract question</label>
+          <div class="query-row">
+            <input id="query" value="Which law governs the agreement?" autocomplete="off" />
+            <button id="search">Search evidence <span>→</span></button>
+          </div>
+          <div class="suggestions" aria-label="Example questions">
+            <button data-query="Which law governs the agreement?">Governing law</button>
+            <button data-query="Can this agreement be assigned?">Assignment rights</button>
+            <button data-query="When can the agreement be terminated?">Termination rights</button>
+            <button data-query="What insurance is required?">Insurance</button>
+          </div>
+          <p class="query-help">Try your own wording—for example: “How long does it renew?”, “Is the distributor exclusive?” or “What is the liability cap?”</p>
+        </div>
+        <div class="result-grid">
+          <article class="answer-card">
+            <div class="answer-top"><span>GROUNDED ANSWER</span><small id="mode">CURATED HYBRID DEMO</small></div>
+            <p id="answer" aria-live="polite"></p>
+            <div class="confidence"><span>Evidence confidence</span><div><i id="confidence-bar"></i></div><b id="confidence">—</b></div>
+          </article>
+          <aside class="evidence-card">
+            <div class="answer-top"><span>SOURCE EVIDENCE</span><small id="source-count">0 CHUNKS</small></div>
+            <div id="evidence"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <div><strong>510</strong><span>SOURCE RECORDS</span><p>Official CUAD commercial-contract annotations.</p></div>
+        <div><strong>509</strong><span>UNIQUE CONTRACTS</span><p>One exact duplicate body removed non-destructively.</p></div>
+        <div><strong>13,809</strong><span>EVIDENCE SPANS</span><p>All retained spans verified against source offsets.</p></div>
+        <div><strong>391</strong><span>DEV CHUNKS</span><p>Produced by the reproducible ten-contract dry run.</p></div>
+      </section>
+
+      <section class="insights" id="insights">
+        <div class="section-intro">
+          <div><p class="eyebrow">CONTRACT ANALYTICS</p><h2>CUAD portfolio<br />insights.</h2></div>
+          <p>A Power BI-style analytical view built from the verified CUAD audit. Explore clause coverage and identify which provisions appear frequently—or require targeted review because they are comparatively rare.</p>
+        </div>
+        <div class="bi-shell">
+          <div class="bi-topbar"><div><span>CONTRACT INTELLIGENCE / EXECUTIVE VIEW</span><b>Clause coverage dashboard</b></div><small>CUAD v1 · 509 unique contracts</small></div>
+          <div class="bi-kpis">
+            <article><span>CLAUSE QUESTIONS</span><strong>20,869</strong><small>509 × 41 categories</small></article>
+            <article><span>ANSWER SPANS</span><strong>13,809</strong><small>Verified against source offsets</small></article>
+            <article><span>EVIDENCE VALIDITY</span><strong>100%</strong><small>13,809 / 13,809 spans</small></article>
+            <article><span>DUPLICATES REMOVED</span><strong>1</strong><small>Exact content match</small></article>
+          </div>
+          <div class="bi-controls" role="group" aria-label="Clause insight view">
+            <button class="insight-filter active" data-view="common">Common clauses</button>
+            <button class="insight-filter" data-view="risk">Risk provisions</button>
+            <button class="insight-filter" data-view="rare">Rare clauses</button>
+          </div>
+          <div class="bi-grid">
+            <article class="bi-chart">
+              <div class="bi-chart-title"><span id="chart-title">Most prevalent clause signals</span><small>Contracts with evidence</small></div>
+              <div id="clause-bars" class="clause-bars" aria-live="polite"></div>
+            </article>
+            <aside class="bi-insight">
+              <span>ANALYST TAKEAWAY</span>
+              <strong id="insight-headline">Core contract metadata is highly recoverable.</strong>
+              <p id="insight-copy">Agreement dates, governing law and expiration terms appear in most contracts, making them strong starting points for retrieval evaluation.</p>
+              <div class="bi-source"><b>SOURCE</b><p>CUADv1.json → deterministic cleaning and annotation verification report.</p></div>
+            </aside>
+          </div>
+          <p class="bi-footnote">Published snapshot from the local CUAD audit. Percentages use 509 unique contracts as the denominator and are descriptive—not legal-risk scores.</p>
+        </div>
+      </section>
+
+      <section class="architecture">
+        <div class="section-intro"><div><p class="eyebrow">SYSTEM DESIGN</p><h2>Built for trust,<br />not just fluency.</h2></div><p>The pipeline keeps raw evidence attached from ingestion through graph extraction and answer generation.</p></div>
+        <ol class="pipeline">
+          <li><span>01</span><div><b>Audit + clean</b><p>Unicode normalization, duplicate detection and annotation verification.</p></div></li>
+          <li><span>02</span><div><b>Section-aware chunks</b><p>Stable IDs, hashes, offsets and neighbouring-chunk links.</p></div></li>
+          <li><span>03</span><div><b>Constrained extraction</b><p>Strict ontology, Pydantic validation, exact evidence and retries.</p></div></li>
+          <li><span>04</span><div><b>Hybrid retrieval</b><p>pgvector similarity combined with evidence-linked Neo4j paths.</p></div></li>
+          <li><span>05</span><div><b>Grounded response</b><p>Answers cite source chunk IDs and allow insufficient evidence.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="quality">
+        <div><p class="eyebrow">QUALITY GATES</p><h2>What I measured.</h2></div>
+        <div class="quality-grid">
+          <article><b>Data integrity</b><p>Unique stable IDs, parseable JSONL and complete annotation-to-document references.</p></article>
+          <article><b>Retrieval</b><p>Recall@5/10 and reciprocal rank, designed for category-stratified evaluation.</p></article>
+          <article><b>Answer trust</b><p>Citation precision, grounded-answer rate and unsupported-claim monitoring.</p></article>
+          <article><b>Engineering</b><p>Ruff, mypy and automated tests across ingestion, extraction, retrieval and API behavior.</p></article>
+        </div>
+      </section>
+
+      <section class="cta">
+        <p class="eyebrow">PORTFOLIO PROJECT</p>
+        <h2>From messy contracts<br />to inspectable evidence.</h2>
+        <p>The full Python application includes FastAPI, Streamlit, PostgreSQL with pgvector, Neo4j, Docker and configurable OpenAI-compatible providers.</p>
+        <a href="mailto:heet579@gmail.com?subject=Contract%20GraphRAG%20project">Discuss this project →</a>
+      </section>
+    </main>
+    <footer><span>HEET PATEL · DATA ANALYST</span><a href="./index.html">Portfolio home ↑</a></footer>
+    <script src="./contract-graphrag.js"></script>
+  </body>
+</html>

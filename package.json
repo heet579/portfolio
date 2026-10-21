@@ -1,0 +1,9 @@
+{
+  "name": "heet-patel-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python -m http.server 4173",
+    "build": "node build.mjs"
+  }
+}

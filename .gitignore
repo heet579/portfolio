@@ -1,0 +1,16 @@
+# build output / tooling
+dist/
+.vercel/
+node_modules/
+.env*
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# large datasets (too big for GitHub, regenerate locally)
+enterprise-contract-graphrag/data/
+mini-analytics-projects/streaming-operations/data/

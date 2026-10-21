@@ -1,0 +1,49 @@
+clinician_id,specialty,region,weekly_capacity
+CLN-001,Psychologist,Central,26
+CLN-002,Counsellor,North,25
+CLN-003,Social worker,South,29
+CLN-004,Psychiatrist,West,24
+CLN-005,Psychologist,Central,20
+CLN-006,Counsellor,North,27
+CLN-007,Social worker,South,32
+CLN-008,Psychiatrist,West,21
+CLN-009,Psychologist,Central,21
+CLN-010,Counsellor,North,35
+CLN-011,Social worker,South,21
+CLN-012,Psychiatrist,West,25
+CLN-013,Psychologist,Central,23
+CLN-014,Counsellor,North,34
+CLN-015,Social worker,South,28
+CLN-016,Psychiatrist,West,33
+CLN-017,Psychologist,Central,32
+CLN-018,Counsellor,North,33
+CLN-019,Social worker,South,23
+CLN-020,Psychiatrist,West,30
+CLN-021,Psychologist,Central,29
+CLN-022,Counsellor,North,33
+CLN-023,Social worker,South,31
+CLN-024,Psychiatrist,West,30
+CLN-025,Psychologist,Central,24
+CLN-026,Counsellor,North,29
+CLN-027,Social worker,South,24
+CLN-028,Psychiatrist,West,24
+CLN-029,Psychologist,Central,21
+CLN-030,Counsellor,North,26
+CLN-031,Social worker,South,29
+CLN-032,Psychiatrist,West,29
+CLN-033,Psychologist,Central,20
+CLN-034,Counsellor,North,21
+CLN-035,Social worker,South,30
+CLN-036,Psychiatrist,West,34
+CLN-037,Psychologist,Central,26
+CLN-038,Counsellor,North,35
+CLN-039,Social worker,South,24
+CLN-040,Psychiatrist,West,28
+CLN-041,Psychologist,Central,21
+CLN-042,Counsellor,North,24
+CLN-043,Social worker,South,32
+CLN-044,Psychiatrist,West,31
+CLN-045,Psychologist,Central,31
+CLN-046,Counsellor,North,23
+CLN-047,Social worker,South,25
+CLN-048,Psychiatrist,West,25

@@ -1,0 +1,323 @@
+{
+  "source": {
+    "file": "data/CUADv1.json",
+    "declared_version": "aok_v1.0",
+    "source_contract_records": 510
+  },
+  "cleaned": {
+    "contracts_written": 509,
+    "annotations_written": 20869,
+    "stable_document_ids_unique": true,
+    "empty_cleaned_contracts": 0
+  },
+  "text_distribution": {
+    "characters": {
+      "min": 645,
+      "p25": 16129,
+      "median": 32037,
+      "p75": 65455,
+      "p95": 162060,
+      "max": 300304,
+      "mean": 50602.83
+    },
+    "words": {
+      "min": 109,
+      "median": 4973,
+      "p95": 25298,
+      "max": 47733,
+      "mean": 7861.2
+    },
+    "paragraphs_per_contract": {
+      "1": 510
+    }
+  },
+  "annotations": {
+    "category_count": 41,
+    "total_questions": 20869,
+    "total_answers": 13809,
+    "verified_answers": 13809,
+    "answer_evidence_verification_rate": 1.0,
+    "by_category": {
+      "Affiliate License-Licensee": {
+        "questions": 509,
+        "positive_questions": 59,
+        "positive_rate": 0.1159,
+        "answers": 115
+      },
+      "Affiliate License-Licensor": {
+        "questions": 509,
+        "positive_questions": 23,
+        "positive_rate": 0.0452,
+        "answers": 69
+      },
+      "Agreement Date": {
+        "questions": 509,
+        "positive_questions": 469,
+        "positive_rate": 0.9214,
+        "answers": 475
+      },
+      "Anti-Assignment": {
+        "questions": 509,
+        "positive_questions": 374,
+        "positive_rate": 0.7348,
+        "answers": 654
+      },
+      "Audit Rights": {
+        "questions": 509,
+        "positive_questions": 214,
+        "positive_rate": 0.4204,
+        "answers": 643
+      },
+      "Cap On Liability": {
+        "questions": 509,
+        "positive_questions": 275,
+        "positive_rate": 0.5403,
+        "answers": 672
+      },
+      "Change Of Control": {
+        "questions": 509,
+        "positive_questions": 121,
+        "positive_rate": 0.2377,
+        "answers": 253
+      },
+      "Competitive Restriction Exception": {
+        "questions": 509,
+        "positive_questions": 76,
+        "positive_rate": 0.1493,
+        "answers": 125
+      },
+      "Covenant Not To Sue": {
+        "questions": 509,
+        "positive_questions": 100,
+        "positive_rate": 0.1965,
+        "answers": 173
+      },
+      "Document Name": {
+        "questions": 509,
+        "positive_questions": 509,
+        "positive_rate": 1.0,
+        "answers": 520
+      },
+      "Effective Date": {
+        "questions": 509,
+        "positive_questions": 389,
+        "positive_rate": 0.7642,
+        "answers": 446
+      },
+      "Exclusivity": {
+        "questions": 509,
+        "positive_questions": 180,
+        "positive_rate": 0.3536,
+        "answers": 410
+      },
+      "Expiration Date": {
+        "questions": 509,
+        "positive_questions": 412,
+        "positive_rate": 0.8094,
+        "answers": 466
+      },
+      "Governing Law": {
+        "questions": 509,
+        "positive_questions": 436,
+        "positive_rate": 0.8566,
+        "answers": 463
+      },
+      "Insurance": {
+        "questions": 509,
+        "positive_questions": 166,
+        "positive_rate": 0.3261,
+        "answers": 560
+      },
+      "Ip Ownership Assignment": {
+        "questions": 509,
+        "positive_questions": 123,
+        "positive_rate": 0.2417,
+        "answers": 315
+      },
+      "Irrevocable Or Perpetual License": {
+        "questions": 509,
+        "positive_questions": 70,
+        "positive_rate": 0.1375,
+        "answers": 165
+      },
+      "Joint Ip Ownership": {
+        "questions": 509,
+        "positive_questions": 46,
+        "positive_rate": 0.0904,
+        "answers": 115
+      },
+      "License Grant": {
+        "questions": 509,
+        "positive_questions": 255,
+        "positive_rate": 0.501,
+        "answers": 777
+      },
+      "Liquidated Damages": {
+        "questions": 509,
+        "positive_questions": 61,
+        "positive_rate": 0.1198,
+        "answers": 121
+      },
+      "Minimum Commitment": {
+        "questions": 509,
+        "positive_questions": 165,
+        "positive_rate": 0.3242,
+        "answers": 424
+      },
+      "Most Favored Nation": {
+        "questions": 509,
+        "positive_questions": 28,
+        "positive_rate": 0.055,
+        "answers": 38
+      },
+      "No-Solicit Of Customers": {
+        "questions": 509,
+        "positive_questions": 34,
+        "positive_rate": 0.0668,
+        "answers": 58
+      },
+      "No-Solicit Of Employees": {
+        "questions": 509,
+        "positive_questions": 58,
+        "positive_rate": 0.1139,
+        "answers": 90
+      },
+      "Non-Compete": {
+        "questions": 509,
+        "positive_questions": 119,
+        "positive_rate": 0.2338,
+        "answers": 259
+      },
+      "Non-Disparagement": {
+        "questions": 509,
+        "positive_questions": 38,
+        "positive_rate": 0.0747,
+        "answers": 65
+      },
+      "Non-Transferable License": {
+        "questions": 509,
+        "positive_questions": 138,
+        "positive_rate": 0.2711,
+        "answers": 298
+      },
+      "Notice Period To Terminate Renewal": {
+        "questions": 509,
+        "positive_questions": 111,
+        "positive_rate": 0.2181,
+        "answers": 122
+      },
+      "Parties": {
+        "questions": 509,
+        "positive_questions": 508,
+        "positive_rate": 0.998,
+        "answers": 2550
+      },
+      "Post-Termination Services": {
+        "questions": 509,
+        "positive_questions": 182,
+        "positive_rate": 0.3576,
+        "answers": 450
+      },
+      "Price Restrictions": {
+        "questions": 509,
+        "positive_questions": 15,
+        "positive_rate": 0.0295,
+        "answers": 27
+      },
+      "Renewal Term": {
+        "questions": 509,
+        "positive_questions": 176,
+        "positive_rate": 0.3458,
+        "answers": 210
+      },
+      "Revenue/Profit Sharing": {
+        "questions": 509,
+        "positive_questions": 166,
+        "positive_rate": 0.3261,
+        "answers": 418
+      },
+      "Rofr/Rofo/Rofn": {
+        "questions": 509,
+        "positive_questions": 85,
+        "positive_rate": 0.167,
+        "answers": 367
+      },
+      "Source Code Escrow": {
+        "questions": 509,
+        "positive_questions": 13,
+        "positive_rate": 0.0255,
+        "answers": 66
+      },
+      "Termination For Convenience": {
+        "questions": 509,
+        "positive_questions": 182,
+        "positive_rate": 0.3576,
+        "answers": 245
+      },
+      "Third Party Beneficiary": {
+        "questions": 509,
+        "positive_questions": 32,
+        "positive_rate": 0.0629,
+        "answers": 39
+      },
+      "Uncapped Liability": {
+        "questions": 509,
+        "positive_questions": 111,
+        "positive_rate": 0.2181,
+        "answers": 167
+      },
+      "Unlimited/All-You-Can-Eat-License": {
+        "questions": 509,
+        "positive_questions": 17,
+        "positive_rate": 0.0334,
+        "answers": 32
+      },
+      "Volume Restriction": {
+        "questions": 509,
+        "positive_questions": 82,
+        "positive_rate": 0.1611,
+        "answers": 171
+      },
+      "Warranty Duration": {
+        "questions": 509,
+        "positive_questions": 75,
+        "positive_rate": 0.1473,
+        "answers": 176
+      }
+    }
+  },
+  "duplicates": {
+    "duplicate_normalized_titles": {},
+    "duplicate_content_groups": {
+      "448f8251ee69b101285397f9d703bd05d23631b17489ef7eef8146a48b78a74e": [
+        "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)",
+        "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT"
+      ]
+    }
+  },
+  "split_checks": {
+    "train_titles": 408,
+    "test_titles": 102,
+    "train_test_title_overlap": 0,
+    "main_titles_missing_from_train_and_test": 0,
+    "split_titles_missing_from_main": 1
+  },
+  "issues": {
+    "exact_duplicate_contracts_removed": 1
+  },
+  "issue_examples": {
+    "exact_duplicate_contracts_removed": [
+      {
+        "title": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
+        "content_hash": "448f8251ee69b101285397f9d703bd05d23631b17489ef7eef8146a48b78a74e"
+      }
+    ]
+  },
+  "verification": {
+    "contracts_jsonl_parseable": true,
+    "annotations_jsonl_parseable": true,
+    "all_contract_ids_unique": true,
+    "all_annotation_document_ids_resolve": true,
+    "all_cleaned_contracts_nonempty": true
+  }
+}

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Heet Patel — Data Analyst portfolio spanning SQL, Python, BI, data engineering, AI and machine learning."
+    />
+    <meta name="theme-color" content="#07111f" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+    <title>Heet Patel — Data Analyst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Heet Patel, home">
+        <span class="brand-mark">HP</span>
+        <span class="brand-copy">HEET PATEL<small>DATA ANALYST</small></span>
+      </a>
+      <button class="menu-button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-cta" href="./assets/heet_patel_resume.pdf" target="_blank">Résumé ↗</a>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> Adelaide, Australia · Available for opportunities</p>
+          <h1>I turn messy data into <em>decisions.</em></h1>
+          <p class="hero-intro">
+            Data analyst with an engineering mindset — building reliable SQL pipelines,
+            useful dashboards, and AI-powered data products that people can actually use.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore my work <span>↓</span></a>
+            <a class="text-link" href="mailto:heet579@gmail.com">heet579@gmail.com ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-console reveal delay-1" aria-label="Animated data workflow">
+          <div class="console-bar">
+            <span class="console-dots"><i></i><i></i><i></i></span>
+            <span>analysis_pipeline.py</span>
+            <span>RUNNING</span>
+          </div>
+          <div class="console-body">
+            <div class="code-lines" aria-hidden="true">
+              <p><b>01</b><span><i>import</i> pandas <i>as</i> pd</span></p>
+              <p><b>02</b><span>data = ingest(<q>50+ sources</q>)</span></p>
+              <p><b>03</b><span>clean = profile(data).<u>validate</u>()</span></p>
+              <p><b>04</b><span>insight = model.<u>explain</u>(clean)</span></p>
+              <p><b>05</b><span>dashboard.<u>publish</u>(insight)</span></p>
+            </div>
+            <div class="pipeline-map" aria-hidden="true">
+              <div class="node node-source">
+                <span>01</span><strong>RAW</strong><small>INGEST</small>
+              </div>
+              <div class="flow-line"><i></i></div>
+              <div class="node node-model">
+                <span>02</span><strong>MODEL</strong><small>TRANSFORM</small>
+              </div>
+              <div class="flow-line"><i></i></div>
+              <div class="node node-output">
+                <span>03</span><strong>DECIDE</strong><small>ACT</small>
+              </div>
+            </div>
+            <div class="console-status">
+              <span><i></i> PIPELINE HEALTHY</span>
+              <span>LATENCY 1.2s</span>
+              <span>ROWS 48,291</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-strip reveal delay-2">
+          <p>MY TOOLKIT</p>
+          <div>
+            <span>SQL</span><span>Python</span><span>Power BI</span><span>Tableau</span>
+            <span>Pandas</span><span>Kafka</span><span>RAG / LLMs</span><span>Azure</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="work section-shell" id="work">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span></span> Selected work</p>
+            <h2>Built to answer<br />real questions.</h2>
+          </div>
+          <p>
+            A selection of analytics, data engineering, and AI projects. Each one starts
+            with a problem — the technology earns its place.
+          </p>
+        </div>
+
+        <article class="featured-project reveal">
+          <div class="project-copy">
+            <div class="project-index">01 / INTERACTIVE DECISION LAB</div>
+            <h3>Fleet allocation<br />decision lab</h3>
+            <p>
+              A scenario simulator that turns demand signals into an explainable vehicle-allocation
+              recommendation—showing the decision, expected impact and operational trade-off.
+            </p>
+            <div class="project-meta">
+              <span>DECISION ANALYTICS</span><span>SCENARIO MODELLING</span><span>OPERATIONS</span>
+            </div>
+            <p class="data-note">Uses representative demo data — no employer or customer data.</p>
+          </div>
+
+          <div class="dashboard" aria-label="Interactive fleet allocation decision simulator">
+            <div class="dashboard-topbar">
+              <div>
+                <p>FLEET OPS / ADELAIDE</p>
+                <strong>Allocation decision engine</strong>
+              </div>
+              <span class="live-status"><i></i> LIVE MODEL</span>
+            </div>
+            <div class="scenario-switcher" role="group" aria-label="Operational scenario">
+              <button class="scenario-button active" type="button" data-scenario="baseline">Normal demand</button>
+              <button class="scenario-button" type="button" data-scenario="flight">Flight disruption</button>
+              <button class="scenario-button" type="button" data-scenario="weekend">Weekend surge</button>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card"><span>UTILISATION</span><strong id="utilisation">84.6%</strong><small id="utilisation-note">Healthy operating range</small></div>
+              <div class="kpi-card risk"><span>UNCOVERED DEMAND</span><strong id="demand-gap">7</strong><small id="demand-note">Bookings need vehicles</small></div>
+              <div class="kpi-card"><span>REVENUE AT RISK</span><strong id="revenue-risk">$1.4k</strong><small id="risk-note">Next six hours</small></div>
+            </div>
+            <div class="decision-card" aria-live="polite">
+              <div class="decision-label"><span>RECOMMENDED MOVE</span><b id="decision-priority">PRIORITY 2</b></div>
+              <p id="decision-text">Move <strong>6 SUVs</strong> from CBD to Airport before 16:30.</p>
+              <div class="decision-impact">
+                <span><b id="impact-coverage">+5</b> bookings covered</span>
+                <span><b id="impact-revenue">+$980</b> protected</span>
+                <span><b id="impact-confidence">91%</b> confidence</span>
+              </div>
+            </div>
+            <div class="zone-board">
+              <div class="zone-board-title"><span>LOCATION PRESSURE</span><small>Demand vs available fleet</small></div>
+              <div class="zone-row"><b>AIRPORT</b><div class="pressure-track"><i id="airport-pressure" style="width: 78%"></i></div><span id="airport-count">42 / 54</span></div>
+              <div class="zone-row"><b>CBD</b><div class="pressure-track"><i id="cbd-pressure" style="width: 46%"></i></div><span id="cbd-count">18 / 39</span></div>
+              <div class="zone-row"><b>SUBURBS</b><div class="pressure-track"><i id="suburbs-pressure" style="width: 61%"></i></div><span id="suburbs-count">25 / 41</span></div>
+            </div>
+            <div class="model-note">
+              <span>WHY THIS MOVE</span>
+              <p id="decision-reason">Airport demand is rising while CBD has surplus SUVs. The transfer preserves service coverage without creating a second shortage.</p>
+              </div>
+          </div>
+        </article>
+
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="card-visual rag-visual" aria-hidden="true">
+              <div class="document-stack"><i></i><i></i><i></i></div>
+              <div class="rag-beam"></div>
+              <div class="rag-core">RAG<span>01</span></div>
+              <div class="vector-dots"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="card-body">
+              <div class="project-index">02 / AI + DATA</div>
+              <h3>Contract Intelligence GraphRAG</h3>
+              <p>Evidence-backed contract search combining section-aware chunks, constrained knowledge graphs and hybrid retrieval.</p>
+              <a class="card-link" href="./contract-graphrag.html">Explore the interactive case study →</a>
+              <div class="project-meta"><span>PYTHON</span><span>NEO4J</span><span>PGVECTOR</span><span>LLMs</span></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-1">
+            <div class="card-visual stream-visual" aria-hidden="true">
+              <div class="stream-nodes left"><i></i><i></i><i></i><i></i></div>
+              <div class="stream-lines"><i></i><i></i><i></i><i></i></div>
+              <div class="kafka-core"><span>50+</span>SOURCES</div>
+              <div class="stream-lines right"><i></i><i></i><i></i><i></i></div>
+              <div class="mini-chart"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="card-body">
+              <div class="project-index">03 / DATA ENGINEERING</div>
+              <h3>Streaming Incident Vector RAG</h3>
+              <p>Replay a payment incident, inspect latency and schema failures, then question the event stream through cited vector retrieval.</p>
+              <a class="card-link" href="./streaming-lab.html">Launch the operations lab →</a>
+              <div class="project-meta"><span>STREAMING</span><span>VECTOR RAG</span><span>SQL</span><span>PYTHON</span></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="card-visual schema-visual" aria-hidden="true">
+              <div class="db-table table-a"><b>USERS</b><span>user_id</span><span>role_id</span></div>
+              <div class="db-table table-b"><b>SESSIONS</b><span>session_id</span><span>user_id</span></div>
+              <div class="db-table table-c"><b>ROLES</b><span>role_id</span><span>access</span></div>
+              <svg viewBox="0 0 600 270"><path d="M210 88 C270 88 270 62 340 62 M210 100 C270 100 250 197 340 197" /></svg>
+            </div>
+            <div class="card-body">
+              <div class="project-index">04 / SQL</div>
+              <h3>Mental Care SQL Access Lab</h3>
+              <p>Explore a normalized service model, switch database roles and solve practical SQL challenges without exposing patient-level data.</p>
+              <a class="card-link" href="./mental-care-lab.html">Play the SQL challenge →</a>
+              <div class="project-meta"><span>POSTGRESQL</span><span>RLS</span><span>EDA</span><span>DATA QUALITY</span></div>
+            </div>
+          </article>
+
+          <article class="project-card project-placeholder reveal delay-1">
+            <div class="placeholder-inner">
+              <span class="plus">+</span>
+              <div>
+                <p>NEXT CASE STUDY</p>
+                <h3>More work is<br />being documented.</h3>
+              </div>
+              <small>This portfolio is built to grow — new dashboards and project breakdowns will be added here.</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about section-shell" id="about">
+        <div class="about-grid">
+          <div class="about-title reveal">
+            <p class="eyebrow"><span></span> About me</p>
+            <h2>Analysis with<br /><em>engineering depth.</em></h2>
+          </div>
+          <div class="about-copy reveal delay-1">
+            <p class="lead">
+              I’m Heet — a Computer Engineering postgraduate who enjoys finding the
+              useful signal inside complex, imperfect data.
+            </p>
+            <p>
+              My experience sits where analysis, systems and people meet: from SQL APIs
+              and client-facing Power BI reports to operational fleet decisions and
+              real-time data pipelines. I care about the unglamorous parts too — data
+              quality, definitions, documentation and making sure the result is trusted.
+            </p>
+            <p>
+              Currently completing a Master of Engineering at Adelaide University,
+              expected December 2026.
+            </p>
+          </div>
+        </div>
+        <div class="capability-grid reveal">
+          <div><span>01</span><h3>Analyse</h3><p>SQL · Python · Pandas · NumPy · Excel</p></div>
+          <div><span>02</span><h3>Visualise</h3><p>Power BI · Tableau · Data storytelling</p></div>
+          <div><span>03</span><h3>Engineer</h3><p>Kafka · APIs · Schemas · Data pipelines</p></div>
+          <div><span>04</span><h3>Explore</h3><p>Machine learning · RAG · LLM systems</p></div>
+        </div>
+      </section>
+
+      <section class="experience section-shell" id="experience">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span></span> Experience</p>
+            <h2>Data, delivered<br />in the real world.</h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="reveal">
+            <div class="timeline-date">2024</div>
+            <div><p>Hidden Brains InfoTech · Ahmedabad</p><h3>IT Support & Development Intern</h3></div>
+            <p>Built SQL-based API endpoints and Power BI dashboards; worked directly with clients to resolve data quality issues before delivery.</p>
+          </article>
+          <article class="reveal">
+            <div class="timeline-date">2025 — NOW</div>
+            <div><p>Blue Mouse Computers · Hope Valley</p><h3>IT Support Technician</h3></div>
+            <p>Maintain job and asset records, analyse recurring fault patterns and use evidence to prioritise technical work.</p>
+          </article>
+          <article class="reveal">
+            <div class="timeline-date">2025 — NOW</div>
+            <div><p>Budget Car & Truck Rental · Adelaide Airport</p><h3>Customer Service Representative</h3></div>
+            <p>Use booking and fleet data to plan allocation and resolve operational discrepancies with stakeholders under pressure.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact section-shell" id="contact">
+        <div class="contact-panel reveal">
+          <p class="eyebrow"><span></span> Let’s work together</p>
+          <h2>Have a question<br />hidden in your data?</h2>
+          <p>I’m open to data analyst opportunities, collaborations, and a good conversation about useful analytics.</p>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:heet579@gmail.com">Start a conversation ↗</a>
+            <a class="text-link" href="https://www.linkedin.com/in/heet0882/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          </div>
+          <div class="contact-orbit" aria-hidden="true"><i></i><i></i><span>OPEN<br />TO WORK</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <div class="brand">
+        <span class="brand-mark">HP</span>
+        <span class="brand-copy">HEET PATEL<small>DATA ANALYST</small></span>
+      </div>
+      <p>Designed around clarity, evidence and useful questions.</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>
