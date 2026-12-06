@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FastIntent case study: distilling a QLoRA LLM and DeBERTa into small, fast intent classifiers. By Heet Patel." />
+    <title>FastIntent: LLM-to-Transformer distillation — Heet Patel</title>
+    <link rel="icon" type="image/png" href="./assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./case-study.css" />
+  </head>
+  <body>
+    <header class="cs-header">
+      <a class="brand" href="./index.html"><span>HP</span><b>HEET PATEL<small>DATA ANALYST</small></b></a>
+      <a class="back" href="./index.html#work">← Back to portfolio</a>
+    </header>
+
+    <main>
+      <section class="cs-hero">
+        <p class="eyebrow">05 / NLP + model compression · case study</p>
+        <h1>FastIntent: <em>big-model accuracy, small-model speed.</em></h1>
+        <p class="lede">I fine-tuned two large "teacher" models, including a 1.7B-parameter LLM squeezed onto a 6 GB laptop GPU with 4-bit QLoRA, and distilled them into small Transformer "students" that classify customer-service messages up to 8.8× faster on a CPU.</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">Hugging Face Transformers</span><span class="tag">QLoRA / PEFT</span><span class="tag">bitsandbytes</span><span class="tag">Gradio</span><span class="tag">HF Spaces</span></div>
+        <div class="actions">
+          <a class="button" href="https://huggingface.co/spaces/Heet0882/fastintent" target="_blank" rel="noopener">Try the live demo <span>↗</span></a>
+          <a class="button ghost" href="#gallery">See screenshots ↓</a>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Headline results">
+        <div><b>93.5%</b><span>LLM teacher accuracy · BANKING77</span></div>
+        <div><b>99%</b><span>of teacher accuracy kept by DistilBERT</span></div>
+        <div><b>8.2×</b><span>faster on CPU (147 → 18 ms)</span></div>
+        <div><b>3</b><span>domains · 10 model variants each</span></div>
+      </section>
+
+      <div class="cs-body">
+        <nav class="toc" aria-label="On this page">
+          <a href="#what">What it does</a>
+          <a href="#why">Why</a>
+          <a href="#plan">The plan</a>
+          <a href="#build">How I built it</a>
+          <a href="#results">Results</a>
+          <a href="#lessons">What I learned</a>
+        </nav>
+
+        <article>
+          <h2 id="what">What it does</h2>
+          <p>Type a customer message ("I think someone stole my card, please freeze it") and FastIntent predicts the intent: <i>Lost or stolen card</i>. The web app puts the big teacher and the small distilled students side by side, so you can see whether they agree, how confident each is, and how many milliseconds each takes. Below 50% confidence, or when a message is out of scope, it flags the message for a human.</p>
+          <p>It covers three domains: banking support (BANKING77, 77 intents), a multi-domain virtual assistant (CLINC150, 150 intents plus out-of-scope), and news topics (AG News).</p>
+
+          <figure>
+            <a href="./assets/case-studies/fastintent/app-try-it.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/fastintent/app-try-it.jpg" alt="FastIntent web app classifying 'I think someone stole my card' as Lost or stolen card, with teacher and two student models side by side" loading="lazy" /></a>
+            <figcaption>The "Try it" tab: all three models agree, and DistilBERT answers 4.5× faster than DeBERTa.</figcaption>
+          </figure>
+
+          <h2 id="why">Why this problem</h2>
+          <p>Large models are accurate but slow and expensive to serve. A support team routing thousands of messages an hour wants something that runs on a CPU in milliseconds. Knowledge distillation trains a small model to imitate a large one's full probability distribution, not just the right answer. My research question was simple: <b>how much of a big teacher's accuracy can a small student keep, and at what speed-up?</b></p>
+
+          <h2 id="plan">The plan</h2>
+          <ol>
+            <li><b>Baselines first.</b> Train each student on human labels alone, so any gain from distillation is measured honestly, not assumed.</li>
+            <li><b>Two teachers.</b> A fully fine-tuned DeBERTa-v3-base (184M parameters) and a decoder LLM, Qwen3-1.7B, to test whether a stronger teacher widens the gain.</li>
+            <li><b>Two students.</b> DistilBERT (67M) and a 4-layer Tiny BERT (11M).</li>
+            <li><b>Measure both quality and cost.</b> Accuracy, macro-F1, calibration (ECE) and out-of-scope recall, plus parameters, CPU/GPU latency, throughput and GPU energy.</li>
+            <li><b>Ship it.</b> A web UI anyone can try, hosted for free.</li>
+          </ol>
+          <p>The hard constraint was hardware: one RTX 4050 laptop GPU with 6 GB of memory.</p>
+
+          <h2 id="build">How I built it</h2>
+          <h3>1. A resumable training pipeline</h3>
+          <p>One script runs teachers → students → cross-fitted distillation → a shared multi-dataset student → report. Finished runs are skipped, so an overnight run that crashes can resume where it stopped. Students were trained with 3 seeds and reported as mean ± std.</p>
+
+          <h3>2. Fitting a 1.7B LLM into 6 GB with QLoRA</h3>
+          <p>The LLM's base weights are frozen in 4-bit NF4 and only 17.6M LoRA and classifier parameters train (r = 16, α = 32, on all attention and MLP projections). With gradient checkpointing, the whole teacher trains on a laptop.</p>
+
+          <h3>3. Distillation, and fixing an over-confident teacher</h3>
+          <p>The student loss blends the human label with the teacher's softened distribution: <code>0.5·CE + 0.5·T²·KL</code> at temperature 2. One problem showed up: on its own training data a teacher is about 99.8% confident, so its "soft" labels are nearly one-hot and teach little. I added <b>cross-fitted distillation</b>: 3 folds, where each training message gets its soft label from a teacher that never saw it.</p>
+
+          <div class="note"><b>Bug worth telling</b>The first full run produced a teacher that never learned. Transformers v5 loads checkpoints in their stored dtype, and DeBERTa-v3 is stored in fp16, which gave NaN losses. I now load every model in fp32 explicitly, and the pipeline aborts if a teacher scores under 50%. I kept the broken run for reference.</div>
+
+          <h3>4. Deployment</h3>
+          <p>The Gradio app has five tabs: Try it, Test with answers (real held-out messages beside the correct label), Batch (paste many messages, download a CSV), Results and About. Hugging Face Spaces cap a repo at 1 GB, so the app lives in the Space and the weights sit in a separate model repo that the Space downloads on first start. The 4-bit LLM needs a CUDA GPU, so the free CPU build serves the DeBERTa teacher and the students.</p>
+
+          <h2 id="results">Results</h2>
+          <p>Held-out test sets. Students: mean of 3 seeds. CPU latency is one message at a time, median.</p>
+          <table>
+            <thead><tr><th>BANKING77</th><th>Accuracy</th><th>Params</th><th>CPU ms</th></tr></thead>
+            <tbody>
+              <tr><td>LLM teacher (Qwen3-1.7B, QLoRA)</td><td>93.5%</td><td>1,738M</td><td>GPU only</td></tr>
+              <tr><td>Teacher (DeBERTa-v3-base)</td><td>93.6%</td><td>184M</td><td>147.0</td></tr>
+              <tr><td>DistilBERT, distilled</td><td>92.7%</td><td>67M</td><td>17.9</td></tr>
+              <tr><td>Tiny BERT, distilled</td><td>91.2%</td><td>11M</td><td>3.4</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>Across the three datasets, distilled DistilBERT kept <b>97.8–99.7%</b> of the DeBERTa teacher's accuracy, ran <b>4.3–8.8× faster</b> on CPU and was 2.8× smaller.</li>
+            <li>The LLM teacher was the strongest on CLINC150 (92.1% vs 90.9%) and caught more out-of-scope messages (69.5% vs 63.5% recall).</li>
+            <li>On AG News, distilling from the LLM teacher gave DistilBERT its best result: +0.71 macro-F1 points over human labels alone, with the lowest calibration error.</li>
+          </ul>
+
+          <figure>
+            <a href="./assets/case-studies/fastintent/results-summary.png" target="_blank" rel="noopener"><img src="./assets/case-studies/fastintent/results-summary.png" alt="Bar charts of test accuracy by dataset for teacher, DistilBERT and Tiny BERT, and CPU time per message" loading="lazy" /></a>
+            <figcaption>Small students land within 1–2 points of the teacher at a fraction of the time per message.</figcaption>
+          </figure>
+
+          <h2 id="lessons">What I learned</h2>
+          <ul>
+            <li><b>Distillation is not free accuracy.</b> On BANKING77 the DeBERTa teacher is only about 1 point ahead of DistilBERT, so distilling barely moved it, and some variants scored slightly below the human-label baseline. It helped the 11M Tiny BERT more consistently. I report that rather than hide it.</li>
+            <li><b>Measure latency fairly.</b> DeBERTa-v3 is unusually slow on CPU, which flatters the CPU speed-up, so I also report GPU latency and throughput, where the comparison reflects model size alone.</li>
+            <li><b>Guardrails beat debugging.</b> A single "abort if the teacher scores under 50%" check would have saved a night of training.</li>
+          </ul>
+        </article>
+      </div>
+
+      <section class="gallery" id="gallery">
+        <p class="eyebrow">Screenshots &amp; figures</p>
+        <h2>From the app and the results report</h2>
+        <div class="gallery-grid">
+          <figure><a href="./assets/case-studies/fastintent/app-try-it.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/fastintent/app-try-it.jpg" alt="FastIntent Try it tab" loading="lazy" /></a><figcaption>1 · Web app: teacher vs distilled students on one message</figcaption></figure>
+          <figure><a href="./assets/case-studies/fastintent/results-summary.png" target="_blank" rel="noopener"><img src="./assets/case-studies/fastintent/results-summary.png" alt="Results summary chart" loading="lazy" /></a><figcaption>2 · Accuracy by dataset and CPU time per message</figcaption></figure>
+          <figure><a href="./assets/case-studies/fastintent/banking77-accuracy-latency.png" target="_blank" rel="noopener"><img src="./assets/case-studies/fastintent/banking77-accuracy-latency.png" alt="BANKING77 accuracy vs latency scatter" loading="lazy" /></a><figcaption>3 · BANKING77: accuracy vs GPU latency (bubble = parameters)</figcaption></figure>
+          <figure><a href="./assets/case-studies/fastintent/clinc150-accuracy-latency.png" target="_blank" rel="noopener"><img src="./assets/case-studies/fastintent/clinc150-accuracy-latency.png" alt="CLINC150 accuracy vs latency scatter" loading="lazy" /></a><figcaption>4 · CLINC150: the LLM teacher leads on a 150-intent task</figcaption></figure>
+          <figure><a href="./assets/case-studies/fastintent/agnews-accuracy-latency.png" target="_blank" rel="noopener"><img src="./assets/case-studies/fastintent/agnews-accuracy-latency.png" alt="AG News accuracy vs latency scatter" loading="lazy" /></a><figcaption>5 · AG News: accuracy vs GPU latency</figcaption></figure>
+          <figure><a href="./assets/case-studies/fastintent/kd-gain.png" target="_blank" rel="noopener"><img src="./assets/case-studies/fastintent/kd-gain.png" alt="Macro-F1 gain from distillation by dataset and method" loading="lazy" /></a><figcaption>6 · Where teacher guidance helped, and where it didn't</figcaption></figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cs-footer">
+      <a href="./index.html#work">← All projects</a>
+      <a href="https://huggingface.co/spaces/Heet0882/fastintent" target="_blank" rel="noopener">Live demo on Hugging Face ↗</a>
+    </footer>
+  </body>
+</html>

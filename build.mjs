@@ -11,7 +11,7 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(client, { recursive: true });
 mkdirSync(server, { recursive: true });
 
-for (const file of ["index.html", "styles.css", "script.js", "contract-graphrag.html", "contract-graphrag.css", "contract-graphrag.js", "streaming-lab.html", "streaming-lab.js", "mental-care-lab.html", "mental-care-lab.js", "analytics-labs.css"]) {
+for (const file of ["index.html", "styles.css", "script.js", "contract-graphrag.html", "contract-graphrag.css", "contract-graphrag.js", "streaming-lab.html", "streaming-lab.js", "mental-care-lab.html", "mental-care-lab.js", "analytics-labs.css", "fastintent.html", "insight-hub.html", "case-study.css"]) {
   cpSync(join(root, file), join(client, file));
 }
 cpSync(join(root, "assets"), join(client, "assets"), { recursive: true });

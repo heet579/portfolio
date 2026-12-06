@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learning Futures Insight Hub: master's capstone case study by Heet Patel. Turning course feedback surveys into evidence-checked, human-reviewed reports." />
+    <title>Learning Futures Insight Hub — Heet Patel</title>
+    <link rel="icon" type="image/png" href="./assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./case-study.css" />
+  </head>
+  <body>
+    <header class="cs-header">
+      <a class="brand" href="./index.html"><span>HP</span><b>HEET PATEL<small>DATA ANALYST</small></b></a>
+      <a class="back" href="./index.html#work">← Back to portfolio</a>
+    </header>
+
+    <main>
+      <section class="cs-hero">
+        <p class="eyebrow">06 / Master's capstone · team project · case study</p>
+        <h1>Learning Futures <em>Insight Hub.</em></h1>
+        <p class="lede">An evaluation workspace that turns course-feedback surveys into a dashboard, evidence-backed themes and a draft report that a named staff member must review before anything is exported.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">Docker</span><span class="tag">Responsible AI</span></div>
+        <div class="actions">
+          <a class="button" href="#gallery">See screenshots <span>↓</span></a>
+          <a class="button ghost" href="https://learning-futures-insight-hub.onrender.com" target="_blank" rel="noopener">Hosted build (sign-in) ↗</a>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Project facts">
+        <div><b>3</b><span>workspaces: explore, themes, report</span></div>
+        <div><b>2</b><span>report audiences: facilitator &amp; client</span></div>
+        <div><b>30</b><span>automated tests</span></div>
+        <div><b>9 / 13</b><span>repository commits by me</span></div>
+      </section>
+
+      <div class="cs-body">
+        <nav class="toc" aria-label="On this page">
+          <a href="#what">What it does</a>
+          <a href="#problem">The problem</a>
+          <a href="#plan">The plan</a>
+          <a href="#build">How we built it</a>
+          <a href="#role">My role</a>
+          <a href="#lessons">What I learned</a>
+        </nav>
+
+        <article>
+          <h2 id="what">What it does</h2>
+          <p>Staff load a Qualtrics survey export for one course or all courses. The Insight Hub validates it, masks obvious personal details, and shows response counts, satisfaction, recommendation rate and average ratings. It groups the comments into recurring themes with the quotes that support each one, then drafts a facilitator or client report. A reviewer edits the draft, ticks the checks, puts their name to it and exports to Word or Markdown.</p>
+          <div class="note"><b>About the screenshots</b>Every screenshot on this page uses the project's synthetic demo dataset (3,000 generated responses), never real learner data.</div>
+
+          <figure>
+            <a href="./assets/case-studies/insight-hub/01-dashboard.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/insight-hub/01-dashboard.jpg" alt="Insight Hub dashboard showing 3,000 responses, satisfaction 4.08 out of 5, 85% would recommend and average ratings by category" loading="lazy" /></a>
+            <figcaption>The Explore data dashboard: key metrics, ratings by category and an "at a glance" summary.</figcaption>
+          </figure>
+
+          <h2 id="problem">The problem</h2>
+          <p>After every course, Learning Futures staff read survey responses by hand, spotted the trends, wrote a summary and drafted recommendations. That takes a lot of staff time, the structure and emphasis vary between reports, and reading free-text comments doesn't scale. The same evidence also has to be written up differently for a facilitator and for a commercial client.</p>
+
+          <h2 id="plan">The plan</h2>
+          <p>We mapped the current (as-is) process and a target (to-be) process: <i>survey → validation → privacy processing → automated analytics → AI-assisted draft → human review → final report</i>. Automation speeds up evidence preparation and first drafts, but staff stay accountable for interpretation and release.</p>
+          <p>We agreed eight must-have acceptance requirements with the stakeholder, including:</p>
+          <ul>
+            <li>Load a CSV and report missing columns without crashing.</li>
+            <li>Mask obvious personal information before analysis, and say what masking can't catch.</li>
+            <li>Calculate metrics that match manual "golden" calculations.</li>
+            <li>Find explainable themes and keep the comments behind them.</li>
+            <li>Mark every first draft <code>DRAFT — REQUIRES HUMAN REVIEW</code>, and require explicit approval to export.</li>
+            <li>Audit who exported what, without ever logging raw comments.</li>
+          </ul>
+          <p>Delivery ran as a one-week sprint to a stakeholder presentation, then iterations through the semester: prototype, stakeholder feedback, second prototype, testing, final demo and handover.</p>
+
+          <h2 id="build">How we built it</h2>
+          <h3>Grounded by design</h3>
+          <p>The default report writer is local and deterministic: it turns only the calculated metrics and theme evidence into prose, so it can't invent facts. Claude or Azure OpenAI can be switched on for drafting or revisions, but only after explicit, per-use consent, and only minimised metrics and themes leave the machine.</p>
+          <h3>An evidence check that blocks approval</h3>
+          <p>Before a reviewer can approve, the app checks every percentage, average, count and quoted comment in the draft against the analysed data. If anything doesn't match, approval is blocked.</p>
+          <h3>Themes with receipts</h3>
+          <p>Themes come from rule keywords plus TF-IDF and NMF topic modelling. Each theme shows its mention count, keywords and supporting comments, and the UI says plainly that themes are indicators to inspect, not findings.</p>
+          <h3>Easy for the whole team to run</h3>
+          <p>The app is a native Python desktop window. Teammates on different laptops, including Macs, hit setup problems, so I added a Docker Compose setup that runs the same desktop in a browser, plus startup diagnostics for blank macOS windows.</p>
+
+          <figure>
+            <a href="./assets/case-studies/insight-hub/04-report-draft.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/insight-hub/04-report-draft.jpg" alt="Report studio with a generated facilitator draft and the human review checklist" loading="lazy" /></a>
+            <figcaption>Report studio: the generated draft, with the evidence check confirming that all numbers and quotes match the data.</figcaption>
+          </figure>
+
+          <h2 id="role">My role</h2>
+          <p>This was a five-person team capstone. I wrote 9 of the repository's 13 commits, including:</p>
+          <ul>
+            <li>The desktop application and the team setup guide.</li>
+            <li>The human-review and Copilot hand-off workflow, and the refreshed report preview.</li>
+            <li>The report feedback-and-revisions feature (preview, apply, undo) and the Docker team demo.</li>
+            <li>The evidence-check (grounding) and theme modules, the Claude provider, and support for real Qualtrics export formats.</li>
+            <li>Cross-platform fixes and macOS startup diagnostics.</li>
+          </ul>
+          <p>Teammates contributed refinements to the report preview and revision screens, plus the planning, stakeholder and presentation work.</p>
+
+          <h2 id="lessons">What I learned</h2>
+          <ul>
+            <li><b>Be honest about privacy limits.</b> Pattern masking catches emails, phone numbers and URLs, not every name in a free-text comment. The app says so and makes a human read every comment before export.</li>
+            <li><b>Make the safe path the easy path.</b> Local drafting by default, consent before anything external, and an approval button that won't work until the evidence matches.</li>
+            <li><b>Real data is messier than the schema.</b> Real exports lacked some fields we had designed around. We left those blank rather than guessing, and documented which questions don't map.</li>
+          </ul>
+        </article>
+      </div>
+
+      <section class="gallery" id="gallery">
+        <p class="eyebrow">Screenshots · synthetic demo data</p>
+        <h2>A walk through the workspace</h2>
+        <div class="gallery-grid">
+          <figure><a href="./assets/case-studies/insight-hub/01-dashboard.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/insight-hub/01-dashboard.jpg" alt="Dashboard overview" loading="lazy" /></a><figcaption>1 · Dashboard: metrics, ratings and summary</figcaption></figure>
+          <figure><a href="./assets/case-studies/insight-hub/02-survey-data.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/insight-hub/02-survey-data.jpg" alt="Searchable survey data table with a selected response" loading="lazy" /></a><figcaption>2 · Survey data: search every response and inspect one in full</figcaption></figure>
+          <figure><a href="./assets/case-studies/insight-hub/03-themes-evidence.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/insight-hub/03-themes-evidence.jpg" alt="Themes list with keywords and supporting learner comments" loading="lazy" /></a><figcaption>3 · Themes &amp; evidence: every theme backed by real comments</figcaption></figure>
+          <figure><a href="./assets/case-studies/insight-hub/04-report-draft.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/insight-hub/04-report-draft.jpg" alt="Editable report draft with human review panel" loading="lazy" /></a><figcaption>4 · Report studio: editable draft and human-review checklist</figcaption></figure>
+          <figure><a href="./assets/case-studies/insight-hub/05-reading-preview.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/insight-hub/05-reading-preview.jpg" alt="Formatted reading preview of the facilitator report" loading="lazy" /></a><figcaption>5 · Reading preview of the formatted report</figcaption></figure>
+          <figure><a href="./assets/case-studies/insight-hub/06-feedback-revisions.jpg" target="_blank" rel="noopener"><img src="./assets/case-studies/insight-hub/06-feedback-revisions.jpg" alt="Feedback and revisions tab" loading="lazy" /></a><figcaption>6 · Feedback &amp; revisions: preview, apply and undo changes</figcaption></figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cs-footer">
+      <a href="./index.html#work">← All projects</a>
+      <a href="./fastintent.html">Next: FastIntent →</a>
+    </footer>
+  </body>
+</html>
